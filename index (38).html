@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редагуємо дієприкметники</title>
+<meta name="claude:search" content="Інтерактивний тренажер з української мови: спершу пояснення типових помилок у творенні й уживанні дієприкметників, потім 12 завдань на пошук і редагування помилок. За кожну правильну відповідь учень отримує зірку, а наприкінці — звання: майстер, практик або початківець. Фіолетово-лавандове оформлення в стилі шкільного конспекту.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружній шкільний конспект, ясно й підбадьорливо
+   IDEA: сторінки конспекту ZnoHub — фіолетові заголовні плашки, лавандові блоки правил
+   PICTURE: обкладинка з карткою-реченням, де «неправильне» слово перекреслено і виправлено
+   COLOUR and TYPE: фіолет #a935dc, лаванда #f4e5fb, ніч #1d0829; Open Sans 400/700/800
+   LAYOUT: обкладинка → правила (плашки) → тренажер однією колонкою → результат */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d0829);--ink:light-dark(#371d33,#f3e9f8);--soft:light-dark(#6d5873,#c7b3d2);--vi:#a935dc;--vi2:light-dark(#7e22a8,#d08cf0);--lav:light-dark(#f4e5fb,#2c1240);--card:light-dark(#fff,#24102f);--line:light-dark(#e6d2f0,#43215a);--ok:light-dark(#17803d,#5fd68a);--okbg:light-dark(#e4f6ea,#123322);--bad:light-dark(#c42a3c,#ff7a88);--badbg:light-dark(#fde7ea,#3a1420);--gold:#f5b400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+.wrap{max-width:880px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:radial-gradient(70% 90% at 10% 110%,rgba(214,120,255,.55),transparent 60%),linear-gradient(155deg,#561a70 0%,#7e2ba3 45%,#a935dc 100%);color:#fff;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;left:-160px;top:-180px;width:460px;height:460px;border:60px solid rgba(255,255,255,.07);border-radius:50%}
+.cover::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border:56px solid rgba(255,255,255,.1);border-radius:50%}
+.cv{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;opacity:.85;margin-bottom:18px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.cover h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;overflow-wrap:break-word;hyphens:auto}
+.cover p{font-size:17px;max-width:34em;opacity:.9;margin:16px 0 24px}
+.go{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#6a1f8f;border:0;border-radius:14px;padding:12px 20px 12px 14px;font-weight:800;min-height:48px;text-decoration:none}
+.go .chev{width:30px;height:30px;border-radius:50%;background:var(--vi);display:grid;place-items:center}
+.go.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);margin-left:8px;padding:12px 18px}
+.demo{background:#fff;color:#371d33;border-radius:22px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.demo .row{display:flex;gap:10px;margin-bottom:14px}
+.demo .tile{flex:1;height:58px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px}
+.demo .t1{background:#f4e5fb;color:#a935dc}.demo .t2{background:#a935dc;color:#fff}.demo .t3{background:#fff4d1;color:#b37f00}
+.demo .s{font-size:19px;line-height:1.7}
+.demo del{color:#c42a3c;text-decoration-thickness:2px}
+.demo ins{text-decoration:none;background:#e4f6ea;color:#17803d;font-weight:700;border-radius:6px;padding:1px 6px}
+.demo small{display:block;margin-top:12px;color:#6d5873;font-size:14px}
+@media(max-width:960px){.cv{grid-template-columns:1fr}.demo{max-width:520px}}@media(max-width:700px){.go.sec{margin:10px 0 0}}
+</style>
+<header class="cover band">
+  <div class="wrap cv">
+    <div>
+      <div class="tag"><i></i>Тренажер · 12 завдань</div>
+      <h1>Редагуємо дієприкметники</h1>
+      <p>Спершу повторіть, які помилки найчастіше трапляються з дієприкметниками, а потім знайдіть і виправте їх у реченнях. За кожну правильну відповідь з першої спроби — зірка.</p>
+      <a class="go" href="#rules"><span class="chev"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Повторити правила</a>
+      <button class="go sec" id="skip">Одразу до завдань</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hd{display:flex;align-items:center;gap:12px;background:var(--vi);color:#fff;border-radius:14px;padding:12px 18px;margin:34px 0 14px;font-weight:800;font-size:clamp(19px,2.4vw,22px)}
+.hd b{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--vi);display:grid;place-items:center;font-size:17px}
+.lav{background:var(--lav);border-radius:16px;padding:16px 20px;margin:12px 0}
+.lav p{margin:0}
+.em{color:var(--vi2);font-weight:700;font-style:italic}
+table.cmp{width:100%;border-collapse:collapse;margin:12px 0;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp th{background:var(--lav);text-align:left;padding:10px 14px;font-size:15px}
+.cmp td{padding:10px 14px;border-top:1px solid var(--line);font-style:italic;vertical-align:top}
+.cmp th.n{color:var(--bad)}.cmp th.y{color:var(--ok)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.way{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.way h3{font-size:16px;color:var(--vi2);margin-bottom:6px}
+.way p{margin:0;font-size:15px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:13px;font-weight:800;vertical-align:-3px;margin-right:6px}
+.mk.n{background:var(--bad)}.mk.y{background:var(--ok)}
+</style>
+<main>
+<section class="band" id="rules">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,38px);font-weight:800">Які помилки бувають з дієприкметниками</h2>
+    <p style="color:var(--soft);max-width:40em">Дієприкметник — особлива форма дієслова, що означає ознаку предмета за дією і відповідає на питання <span class="em">який? яка? яке? які?</span></p>
+
+    <div class="hd"><b>1</b>Активні дієприкметники на -уч-, -юч-, -ач-, -яч-</div>
+    <div class="lav"><p>Такі дієприкметники в сучасній українській мові <b>маловживані</b>. Їх потрібно <b>уникати</b>. Замість них уживаємо конструкції <span class="em">той, що; той, який; ті, що; ті, які</span> або добираємо відповідні іменники та прикметники.</p></div>
+    <table class="cmp"><tr><th class="n"><span class="mk n">✕</span>Неправильно</th><th class="y"><span class="mk y">✓</span>Правильно</th></tr>
+      <tr><td>жарознижуючі препарати</td><td>жарознижувальні препарати</td></tr>
+      <tr><td>від’їжджаючі туристи</td><td>туристи, які від’їжджають</td></tr></table>
+    <p style="font-weight:800;margin:20px 0 4px">П’ять способів заміни</p>
+    <div class="ways">
+      <div class="way"><h3>1. Іменником</h3><p>працюючий — працівник; керуючий — керівник; танцюючий — танцівник</p></div>
+      <div class="way"><h3>2. Прикметником</h3><p>захоплюючий — захопливий; знеболюючий — знеболювальний; бажаючий — охочий</p></div>
+      <div class="way"><h3>3. Прийменниково-іменниковою сполукою</h3><p>сидячі місця — місця для сидіння; сплячі години — години для спання</p></div>
+      <div class="way"><h3>4. Пасивним дієприкметником</h3><p>думаючий — задуманий</p></div>
+      <div class="way"><h3>5. Описовою конструкцією</h3><p>розмовляючий чоловік — чоловік, який розмовляє</p></div>
+    </div>
+    <div class="lav"><p>Є окремі активні дієприкметники, що більше схожі на прикметники й позначають постійну ознаку. Їх іноді вживають у художніх творах і фольклорі: <span class="em">під лежачий камінь вода не тече</span>.</p></div>
+
+    <div class="hd"><b>2</b>Суфікси -ш-, -вш- — не для дієприкметників</div>
+    <div class="lav"><p>Суфікси <b>-ш(ий), -вш(ий), -вш(ийся)</b> в українській мові для творення дієприкметників <b>не використовуються</b>. Правильні форми творимо із суфіксом <b>-л-</b>.</p></div>
+    <table class="cmp"><tr><th class="n"><span class="mk n">✕</span>Неправильно</th><th class="y"><span class="mk y">✓</span>Правильно</th></tr>
+      <tr><td>посинівший</td><td>посинілий</td></tr><tr><td>висохший</td><td>висохлий</td></tr><tr><td>пожовкший</td><td>пожовклий</td></tr></table>
+
+    <div class="hd"><b>3</b>Зворот далеко від означуваного слова</div>
+    <div class="lav"><p>Дієприкметниковий зворот має стояти <b>якомога ближче</b> до означуваного слова. Якщо він занадто відірваний, сенс речення губиться.</p></div>
+    <table class="cmp"><tr><th class="n"><span class="mk n">✕</span>Неправильно</th><th class="y"><span class="mk y">✓</span>Правильно</th></tr>
+      <tr><td>Каштани нагадують свічки, розбуджені весною.</td><td>Каштани, розбуджені весною, нагадують свічки.</td></tr></table>
+
+    <div class="hd"><b>4</b>Зворот розірвано іншими словами</div>
+    <div class="lav"><p>Дієприкметниковий зворот <b>не можна розривати</b> членами речення, які до нього не входять, — речення стає нелогічним.</p></div>
+    <table class="cmp"><tr><th class="n"><span class="mk n">✕</span>Неправильно</th><th class="y"><span class="mk y">✓</span>Правильно</th></tr>
+      <tr><td>Засипана земля весняними квітами нагадувала килим.</td><td>Земля, засипана весняними квітами, нагадувала килим.</td></tr>
+      <tr><td>Чарують подаровані троянди коханою людиною.</td><td>Чарують троянди, подаровані коханою людиною.</td></tr></table>
+
+    <div class="hd"><b>5</b>Форми на -но, -то з виконавцем дії</div>
+    <div class="lav"><p>При безособових формах на <b>-но, -то</b> не вживаємо іменник чи займенник в орудному відмінку, що називає виконавця (відповідає на питання <span class="em">ким?</span>). Або прибираємо виконавця, або будуємо речення з дієсловом.</p></div>
+    <table class="cmp"><tr><th class="n"><span class="mk n">✕</span>Неправильно</th><th class="y"><span class="mk y">✓</span>Правильно</th></tr>
+      <tr><td>Вправу виконано студентами.</td><td>Вправу виконано. / Студенти виконали вправу.</td></tr>
+      <tr><td>Лист написано друзями.</td><td>Лист написано. / Друзі написали лист.</td></tr></table>
+
+    <p style="text-align:center;margin-top:30px"><button class="go" id="start" style="background:var(--vi);color:#fff"><span class="chev" style="background:#fff"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" stroke="#a935dc" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Почати тренування</button></p>
+  </div>
+</section>
+
+<style>
+.trainer{background:var(--lav)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+.stars{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--vi);border-radius:99px;transition:width .4s}
+.q{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(106,31,143,.12)}
+.qn{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--vi2);margin-bottom:6px}
+.qn span{flex:none;white-space:nowrap;background:var(--vi);color:#fff;border-radius:10px;padding:3px 10px;font-size:14px}
+.task{font-weight:700;margin:0 0 14px}
+.sent{font-size:clamp(20px,2.8vw,24px);line-height:1.9;margin:6px 0 18px}
+.w{border:0;background:transparent;color:inherit;padding:2px 4px;border-radius:8px;font-size:inherit;line-height:1.3;border-bottom:2px dashed var(--line)}
+.w:hover{background:var(--lav)}
+.w.bad{background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.w.hit{background:var(--vi);color:#fff;border-color:transparent}
+.w.miss{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.opts{display:grid;gap:10px}
+.op{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;font-size:17px;display:flex;gap:12px;align-items:center}
+.op:hover:not(:disabled){border-color:var(--vi)}
+.op b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lav);color:var(--vi2);display:grid;place-items:center;font-size:14px}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ok b{background:var(--ok);color:#fff}
+.op.no{border-color:var(--bad);background:var(--badbg)}.op.no b{background:var(--bad);color:#fff}
+.op:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px 18px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg)}.fb.poor{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.good strong{color:var(--ok)}.fb.poor strong{color:var(--bad)}
+.nx{margin-top:16px;display:none}
+.nx.show{display:inline-flex}
+.hint{color:var(--soft);font-size:15px;margin:-4px 0 12px;min-height:1.4em}
+.pop{display:inline-block;color:var(--gold);animation:pp .6s}
+@keyframes pp{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+</style>
+<section class="trainer band" id="train">
+  <div class="wrap">
+    <div class="top"><h2>Тренажер</h2><div class="stars" aria-live="polite"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#f5b400"/></svg><span id="sc">0</span>&nbsp;/ 12</div></div>
+    <div class="bar"><i id="pb" style="width:0"></i></div>
+    <div class="q" id="q"></div>
+  </div>
+</section>
+
+<style>
+.res{text-align:center}
+.medal{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d58cf5,#a935dc 55%,#5e1880);box-shadow:0 14px 34px rgba(106,31,143,.35);color:#fff;font-weight:800;font-size:46px}
+.res h2{font-size:clamp(30px,4.6vw,44px);font-weight:800;color:var(--vi2)}
+.res .sr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;font-size:clamp(20px,6.5vw,30px);margin:12px 0;color:var(--line)}
+.res .sr .on{color:var(--gold)}
+.res p{max-width:36em;margin:10px auto}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:20px auto}
+.lvl div{background:var(--lav);border-radius:14px;padding:10px;font-size:14px;border:2px solid transparent}
+.lvl div.cur{border-color:var(--vi)}
+.lvl b{display:block;font-size:16px}
+.rev{text-align:left;max-width:640px;margin:20px auto;background:var(--lav);border-radius:16px;padding:14px 20px}
+.rev li{margin:6px 0}
+@media(max-width:480px){.lvl{grid-template-columns:1fr}.q{border-radius:18px}.sent{line-height:1.7}.op{font-size:16px;padding:10px 12px}}
+</style>
+<section class="band res" id="result" hidden>
+  <div class="wrap" id="rbox"></div>
+</section>
+</main>
+
+<script>
+{
+const T=[
+{k:'f',s:'На полиці в аптечці лежали [жарознижуючі] таблетки.',o:['На полиці в аптечці лежали жарознижувальні таблетки.','На полиці в аптечці лежали жарознижені таблетки.','На полиці в аптечці лежали жарознижавші таблетки.'],a:0,e:'Активний дієприкметник на -юч- замінюємо прикметником: жарознижуючі → жарознижувальні.'},
+{k:'f',s:'Під кленом шелестіло [пожовкше] листя.',o:['Під кленом шелестіло пожовкнуче листя.','Під кленом шелестіло пожовкле листя.','Під кленом шелестіло пожовкнувше листя.'],a:1,e:'Суфікс -ш- для творення дієприкметників не використовуємо: пожовкше → пожовкле.'},
+{k:'f',s:'[Завідуючий] бібліотекою оголосив про нові надходження.',o:['Той, що завідуючий бібліотекою, оголосив про нові надходження.','Завідувавший бібліотекою оголосив про нові надходження.','Завідувач бібліотеки оголосив про нові надходження.'],a:2,e:'Активний дієприкметник замінюємо іменником, як керуючий → керівник: завідуючий → завідувач.'},
+{k:'q',s:'Редагування НЕ ПОТРЕБУЄ словосполучення',o:['стомившийся за день','початкуючі поети','дозрівші яблука','цілюща рослина'],a:3,e:'«Цілющий» — прикметник, тож це словосполучення правильне. Решту треба редагувати: стомившийся за день → стомлений за день (суфікс -вш- не використовуємо); початкуючі поети → поети-початківці (заміна іменником); дозрівші яблука → дозрілі яблука (суфікс -л-).'},
+{k:'f',s:'Хлопчик довго стояв на морозі, і в нього були [посинівші] губи.',o:['…і в нього були посиніючі губи.','…і в нього були посинілі губи.','…і в нього були посинівшиїся губи.'],a:1,e:'Не посинівший, а посинілий: правильні дієприкметники минулого часу творяться із суфіксом -л-.'},
+{k:'q',s:'НЕПРАВИЛЬНО утворено форму дієприкметника в рядку',o:['посаджений у затінку','виготовлений із глини','продуманий детально','одягнувший вишиванку'],a:3,e:'Суфікс -вш- для творення дієприкметників в українській мові не використовується, тому «одягнувший» — помилка. Правильно: той, хто одягнув вишиванку. Решта — правильні пасивні дієприкметники із суфіксами -ен-, -н-.'},
+{k:'q',s:'Правильно утворено дієприкметник',o:['висохнути — висохший','упіймати — упіймавший','умитися — умившийся','одягнути — одягнений','посадити — посадений'],a:3,e:'Одягнений — правильний пасивний дієприкметник із суфіксом -ен-. Решта з помилками: висохший → висохлий (суфікс -ш- не використовуємо); упіймавший, умившийся — суфікс -вш- не використовуємо (правильно: той, що впіймав; той, що вмився); посадений → посаджений (при творенні д чергується з дж).'},
+{k:'c',s:'Лист написано друзями.',o:['Лист написано друзями ще вчора.','Листа написано друзями.','Друзі написали лист.'],a:2,e:'При формах на -но, -то не називаємо виконавця в орудному відмінку. Правильно: «Лист написано» або «Друзі написали лист».'},
+{k:'q',s:'Кущі смородини, ________ навесні, тішили око садівника ________ бруньками.',o:['посажені, набубнявілими','посаджені, набубнявівшими','посажені, набубнявшими','посаджені, набубнявілими','посажджені, набубнявілими'],a:3,e:'Посаджені — від «посадити», при творенні д чергується з дж. Набубнявілими — дієприкметник минулого часу із суфіксом -л-; форми з -вш-, -ш- (набубнявівшими, набубнявшими) в українській мові не вживаються.'},
+{k:'f',s:'Учитель запросив усіх [бажаючих] до шкільного театру.',o:['Учитель запросив усіх бажавших до шкільного театру.','Учитель запросив усіх охочих до шкільного театру.','Учитель запросив усіх побажавших до шкільного театру.'],a:1,e:'Активний дієприкметник замінюємо прикметником: бажаючий → охочий.'},
+{k:'q',s:'Допущено помилку у творенні дієприкметника в усіх варіантах, ОКРІМ',o:['бажаючий вступити','оточуючий світ','бувший у користуванні','знеболюючий препарат','пожовкле листя'],a:4,e:'Пожовкле — правильний дієприкметник із суфіксом -л-. Решту треба редагувати: бажаючий вступити → охочий вступити; оточуючий світ → навколишній світ; бувший у користуванні → уживаний (який був у користуванні); знеболюючий препарат → знеболювальний препарат.'},
+{k:'f',s:'Ми всім класом переглянули дуже [захоплюючий] фільм.',o:['Ми всім класом переглянули дуже захопившийся фільм.','Ми всім класом переглянули дуже захоплений фільм.','Ми всім класом переглянули дуже захопливий фільм.'],a:2,e:'Замість захоплюючий — прикметник захопливий. «Захоплений» означає того, кого щось захопило, а не фільм.'}
+];
+const L='АБВГД',q=document.getElementById('q'),sc=document.getElementById('sc'),pb=document.getElementById('pb');
+let i=0,stars=0,clean=true,log=[];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sentence(t){
+  return t.s.split(/(\[[^\]]+\]|[\s]+)/).filter(Boolean).map(p=>{
+    if(/^\s+$/.test(p))return ' ';
+    if(p[0]==='['){return `<button class="w" data-t="1">${esc(p.slice(1,-1))}</button>`}
+    const m=p.match(/^([«»(]*)([^.,!?:;«»()…]+)([.,!?:;«»()…]*)$/);
+    return m&&m[2]?`${esc(m[1])}<button class="w">${esc(m[2])}</button>${esc(m[3])}`:esc(p)
+  }).join('')
+}
+function show(){
+  const t=T[i];clean=true;
+  pb.style.width=(i/T.length*100)+'%';
+  const head=`<div class="qn"><span>${i+1} / ${T.length}</span>${t.k==='f'?'Знайдіть і виправте помилку':t.k==='q'?'Оберіть правильну відповідь':'Відредагуйте дієприкметниковий зворот'}</div>`;
+  if(t.k==='f'){
+    q.innerHTML=head+`<p class="task">Крок 1. Натисніть на слово з помилкою.</p><div class="sent">${sentence(t)}</div><p class="hint" id="hint"></p><div id="step2"></div><div class="fb" id="fb"></div><button class="go nx" id="nx" style="background:var(--vi);color:#fff">${i<T.length-1?'Далі':'Переглянути результат'}</button>`;
+    q.querySelectorAll('.w').forEach(b=>b.onclick=()=>{
+      if(q.querySelector('.w.hit'))return;
+      if(b.dataset.t){b.classList.add('hit');document.getElementById('hint').textContent='Так, помилка саме тут! Тепер оберіть, як її виправити.';opts(t,'Крок 2. Оберіть правильний варіант речення.')}
+      else{clean=false;b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');document.getElementById('hint').textContent='Це слово вжито правильно. Шукайте дієприкметник з помилкою.'}
+    });
+  }else if(t.k==='q'){
+    q.innerHTML=head+`<div class="sent" style="font-weight:800">${esc(t.s)}</div><div id="step2"></div><div class="fb" id="fb"></div><button class="go nx" id="nx" style="background:var(--vi);color:#fff">${i<T.length-1?'Далі':'Переглянути результат'}</button>`;
+    opts(t,'Оберіть один варіант.');
+  }else{
+    q.innerHTML=head+`<p class="task">Речення з помилкою:</p><div class="sent" style="color:var(--bad)">${esc(t.s)}</div><div id="step2"></div><div class="fb" id="fb"></div><button class="go nx" id="nx" style="background:var(--vi);color:#fff">${i<T.length-1?'Далі':'Переглянути результат'}</button>`;
+    opts(t,'Оберіть правильно побудоване речення.');
+  }
+  document.getElementById('nx').onclick=()=>{i++;if(i<T.length)show();else finish()};
+}
+function opts(t,label){
+  const s2=document.getElementById('step2');
+  s2.innerHTML=`<p class="task">${label}</p><div class="opts">${t.o.map((o,n)=>`<button class="op" data-n="${n}"><b>${L[n]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+  s2.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.n,fb=document.getElementById('fb');
+    if(n!==t.a){clean=false;b.classList.add('no');b.disabled=true;fb.className='fb show poor';fb.innerHTML='<strong>Ще не те. Спробуйте інший варіант.</strong>';return}
+    s2.querySelectorAll('.op').forEach(x=>x.disabled=true);b.classList.add('ok');
+    if(clean){stars++;sc.innerHTML=`<span class="pop">${stars}</span>`}
+    log.push({n:i+1,ok:clean,q:t.k==='q',s:t.s.replace(/[\[\]]/g,''),r:t.o[t.a]});
+    fb.className='fb show '+(clean?'good':'poor');
+    fb.innerHTML=`<strong>${clean?'Правильно! Ви отримуєте зірку ★':'Виправлено, але зірка за це завдання не зараховується.'}</strong>${esc(t.e)}`;
+    document.getElementById('nx').classList.add('show');document.getElementById('nx').focus();
+  });
+}
+function finish(){
+  pb.style.width='100%';
+  const lv=stars>=11?0:stars>=7?1:2;
+  const names=['Майстер','Практик','Початківець'];
+  const txt=['Блискуче! Ви впевнено бачите помилки з дієприкметниками й знаєте, як їх виправити. Можете пояснювати це правило іншим.','Гарний результат! Основні правила ви знаєте, але помилки ще трапляються. Додаткова практика точно допоможе!','Початок покладено! Поверніться до пояснень угорі, уважно перечитайте п’ять правил і пройдіть тренажер ще раз — зірок буде більше.'];
+  const miss=log.filter(x=>!x.ok);
+  const r=document.getElementById('result');r.hidden=false;
+  document.getElementById('rbox').innerHTML=`<div class="medal">${stars}★</div><h2>${names[lv]}</h2>
+  <div class="sr">${T.map((_,n)=>`<span class="${n<stars?'on':''}">★</span>`).join('')}</div>
+  <p><b>Ви зібрали ${stars} з 12 зірок.</b> ${txt[lv]}</p>
+  <div class="lvl"><div class="${lv===0?'cur':''}"><b>Майстер</b>11–12 зірок</div><div class="${lv===1?'cur':''}"><b>Практик</b>7–10 зірок</div><div class="${lv===2?'cur':''}"><b>Початківець</b>0–6 зірок</div></div>
+  ${miss.length?`<div class="rev"><b>Над цими реченнями варто попрацювати:</b><ol>${miss.map(m=>`<li value="${m.n}">${m.q?esc(m.s)+(/[.!?]$/.test(m.s)?'':':'):`<s>${esc(m.s)}</s>`}<br><span style="color:var(--ok);font-weight:700">${esc(m.r)}</span></li>`).join('')}</ol></div>`:''}
+  <p><button class="go" id="again" style="background:var(--vi);color:#fff">Пройти ще раз</button> <a class="go" href="#rules" style="background:var(--lav);color:var(--vi2)">До правил</a></p>`;
+  document.getElementById('again').onclick=()=>{i=0;stars=0;log=[];sc.textContent='0';r.hidden=true;show();document.getElementById('train').scrollIntoView({behavior:'smooth'})};
+  r.scrollIntoView({behavior:'smooth'});
+}
+const toTrain=()=>document.getElementById('train').scrollIntoView({behavior:'smooth'});
+document.getElementById('start').onclick=toTrain;
+document.getElementById('skip').onclick=toTrain;
+show();
+}
+</script>
+</body>
+</html>
